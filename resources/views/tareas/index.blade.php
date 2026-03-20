@@ -28,13 +28,22 @@
                                 <td class="px-6 py-4 font-medium text-gray-500">{{$tarea->id}}</td>
                                 <td class="px-6 py-4">{{$tarea->description}}</td>
                                 <td class="px-6 py-4">
-                                    <span class="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">
-                                        {{$tarea->state}}
-                                    </span>
+                                    @if ($tarea->state === "completada")
+                                        <span class="inline-block bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">
+                                            {{$tarea->state}}
+                                        </span>
+                                    @elseif ($tarea->state === "en progreso")
+                                        <span class="inline-block bg-yellow-100 text-yellow-700 text-xs font-semibold px-3 py-1 rounded-full">
+                                            {{$tarea->state}}
+                                        </span>
+                                    @else 
+                                        <span class="inline-block bg-gray-100 text-gray-700 text-xs font-semibold px-3 py-1 rounded-full">
+                                            {{$tarea->state}}
+                                        </span>
+                                    @endif
                                 </td>
                                 <td class="px-6 py-4 text-center space-x-2">
-                                    <a href="#" class="text-blue-500 hover:text-blue-700 font-medium">Editar</a>
-                                    <a href="#" class="text-red-500 hover:text-red-700 font-medium">Eliminar</a>
+                                    <a href="/tareas/{{$tarea->id}}" class="text-green-500 hover:text-green-700 font-medium">Ver info</a>
                                 </td>
                             </tr>
                         @empty
